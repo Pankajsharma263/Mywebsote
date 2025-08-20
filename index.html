@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <base target="_top">
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        margin: 0;
+        padding: 30px;
+        background: linear-gradient(to bottom, #f9fafb, #eef1f5);
+        color: #333;
+      }
+
+      h2 {
+        text-align: center;
+        margin-bottom: 30px;
+        font-size: 28px;
+        color: #1e3a8a;
+        font-weight: 600;
+      }
+
+      .table-container {
+        max-width: 1100px;
+        margin: 0 auto;
+        overflow-x: auto;
+        border-radius: 12px;
+        background-color: #ffffff;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+        padding: 20px;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 15px;
+        min-width: 800px;
+      }
+
+      thead {
+        background-color: #2563eb;
+        color: white;
+      }
+
+      th, td {
+        padding: 14px 18px;
+        text-align: left;
+        border-bottom: 1px solid #e5e7eb;
+      }
+
+      th {
+        font-weight: 600;
+        position: sticky;
+        top: 0;
+        z-index: 1;
+      }
+
+      tbody tr:hover {
+        background-color: #f1f5f9;
+        transition: 0.2s;
+      }
+
+      tbody tr:last-child td {
+        border-bottom: none;
+      }
+
+      @media (max-width: 768px) {
+        body {
+          padding: 15px;
+        }
+        table {
+          font-size: 14px;
+        }
+        th, td {
+          padding: 12px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <h2>Open Position in all Location</h2>
+    <div class="table-container" id="tableContainer">
+      Loading...
+    </div>
+
+    <script>
+      google.script.run.withSuccessHandler(function(data) {
+        let html = "<table><thead><tr>";
+        // Header
+        for (let i = 0; i < data[0].length; i++) {
+          html += "<th>" + data[0][i] + "</th>";
+        }
+        html += "</tr></thead><tbody>";
+        // Body
+        for (let i = 1; i < data.length; i++) {
+          html += "<tr>";
+          for (let j = 0; j < data[i].length; j++) {
+            html += "<td>" + (data[i][j] || "") + "</td>";
+          }
+          html += "</tr>";
+        }
+        html += "</tbody></table>";
+        document.getElementById("tableContainer").innerHTML = html;
+      }).getSheetData();
+    </script>
+  </body>
+</html>
